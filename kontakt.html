@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt - MindBridge</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#00e5ff">
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    </script>
+</head>
+<body>
+
+<header class="page-header">
+    <nav class="glass-nav">
+        <a href="index.html" class="nav-brand">
+            <img src="./images/logo.png" alt="MindBridge Logo" class="logo">
+            <span class="company-name">MindBridge - A NeuroFlow Company</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html#action-tech">Technologie</a>
+            <a href="index.html#hardware-tech">Hardware</a>
+            <a href="index.html#history-tech">Historie</a>
+            <a href="team.html">Das Team</a>
+            <a href="kontakt.html" class="nav-contact-highlight">Kontakt</a>
+        </div>
+    </nav>
+</header>
+
+<main class="contact-main">
+    <div class="neumorph-card contact-card">
+
+        <h1 class="contact-title">Kontaktieren Sie uns</h1>
+
+        <div class="contact-intro">
+            <p>Haben Sie Fragen zur geschlossenen Beta-Phase, zu unseren offenen Protokollen oder möchten Sie Teil des globalen MindBridge-Netzwerks werden? Senden Sie uns Ihr Signal.</p>
+
+            <div class="contact-grid">
+                <div class="contact-col">
+                    <h2 class="contact-subtitle">Global Headquarters</h2>
+                    <p>
+                        <strong>MindBridge R&amp;D Hub</strong><br>
+                        Neuro-Tech-Park 1<br>
+                        52062 Aachen<br>
+                        Deutschland
+                    </p>
+
+                    <h2 class="contact-subtitle spaced">Direkte Kanäle</h2>
+                    <p>
+                        ✉️ E-Mail: hello@mindbridge-neuroflow.com<br>
+                        📞 Telefon: +49 (0) 241 987 654 32<br>
+                        🧠 Neural-Node: #MB-ALPHA-01 (Nur für Beta-Tester)
+                    </p>
+                </div>
+
+                <div class="contact-col">
+                    <h2 class="contact-subtitle">Senden Sie eine Nachricht</h2>
+                    <form id="contact-form" class="contact-form">
+                        <input type="text" class="contact-field" placeholder="Ihr Name / ID" required>
+                        <input type="email" class="contact-field" placeholder="Ihre E-Mail-Adresse" required>
+                        <textarea class="contact-field" placeholder="Ihre Nachricht..." required rows="5"></textarea>
+                        <button type="submit" class="neumorph-button" style="margin-top: 10px;">Senden</button>
+                    </form>
+                    <p id="contact-message" class="contact-success">Signal erfolgreich übermittelt.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-back-wrap">
+            <a href="index.html" class="neumorph-button" style="display: inline-block; text-decoration: none;">
+                Zurück zur Startseite
+            </a>
+        </div>
+
+    </div>
+
+  
+</main>
+
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <nav class="footer-links" role="navigation">
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Datenschutz</a>
+            <a href="agb.html">AGB</a>
+            <a href="kontakt.html">Kontakt</a>
+        </nav>
+        <div class="footer-copyright">
+            <p>&copy; 2026 MindBridge - A NeuroFlow Company</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        document.getElementById('contact-message').style.display = 'block';
+        this.reset();
+    });
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const tooltip = document.getElementById('map-tooltip');
+    const ttName = document.getElementById('tt-name');
+    const ttStatus = document.getElementById('tt-status');
+    const countries = document.querySelectorAll('.country');
+
+    const resolveStatusClass = (status) => {
+        if (status.includes('Vollständig')) return 'status-green';
+        if (status.includes('Teilweise')) return 'status-yellow';
+        return 'status-grey';
+    };
+
+    countries.forEach(country => {
+        country.addEventListener('mouseover', () => {
+            tooltip.style.opacity = '1';
+        });
+
+        country.addEventListener('mousemove', (e) => {
+            const name = country.dataset.name || 'Unbekanntes Gebiet';
+            const status = country.dataset.status || 'Status: Coming Soon';
+
+            ttName.textContent = name;
+            ttStatus.textContent = status;
+            ttStatus.className = resolveStatusClass(status);
+
+            tooltip.style.left = e.pageX + 'px';
+            tooltip.style.top = (e.pageY - 10) + 'px';
+        });
+
+        country.addEventListener('mouseout', () => {
+            tooltip.style.opacity = '0';
+        });
+    });
+});
+</script>
+</body>
+</html>

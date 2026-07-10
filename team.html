@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Das Team - MindBridge</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#00e5ff">
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    </script>
+</head>
+<body>
+
+ <header class="hero-section" style="min-height: 50vh; padding-bottom: 50px;">
+    <nav class="glass-nav">
+        <a href="index.html" class="nav-brand">
+            <img src="./images/logo.png" alt="MindBridge Logo" class="logo">
+            <span class="company-name">MindBridge - A NeuroFlow Company</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html#action-tech">Technologie</a>
+            <a href="index.html#hardware-tech">Hardware</a>
+            <a href="index.html#history-tech">Historie</a>
+            <a href="team.html">Das Team</a>
+            <a href="kontakt.html" class="nav-contact-highlight">Kontakt</a>
+        </div>
+    </nav>
+
+    <div class="hero-content team-hero-content">
+        <h1 class="main-heading">Die Köpfe hinter der Revolution.</h1>
+        <p class="subline-text">
+            Vier Visionäre, ein Ziel: Die Barriere zwischen Geist und Maschine endgültig einzureißen. Lerne das Gründerteam von MindBridge kennen.
+        </p>
+    </div>
+</header>
+   
+<section class="hardware-section" id="team-grid">
+    <div class="neumorph-card" style="max-width: 900px; margin: -40px auto 60px auto; padding: 15px; text-align: center;">
+        <img src="./images/team-gruender.png" alt="MindBridge Gründerteam" style="width: 100%; border-radius: 10px; display: block;">
+    </div>
+
+    <h2 class="section-title">Unser Board of Directors</h2>
+    <div class="card-container">
+        
+        <div class="hardware-card neumorph-card">
+            <div class="card-inner">
+                <div class="card-front" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                    <img src="./images/team-lara.png" alt="Lara Volkmer" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 3px solid #00e5ff; margin-bottom: 15px;">
+                    <h3>Lara J. Volkmer</h3>
+                    <p style="color: #00e5ff; font-weight: bold; font-size: 0.9rem; margin-top: 5px;">CEO & Founder</p>
+                </div>
+                <div class="card-back glass-panel">
+                    <h3 style="margin-bottom: 10px;">Laras Vision</h3>
+                    <p>"Die Zeit starrer Bildschirme ist vorbei. Wir bauen das Betriebssystem für den menschlichen Geist."</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hardware-card neumorph-card">
+            <div class="card-inner">
+                <div class="card-front" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                    <img src="./images/team-katharina.png" alt="Katharina Andersson" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 3px solid #00ff88; margin-bottom: 15px;">
+                    <h3>Katharina Andersson</h3>
+                    <p style="color: #00ff88; font-weight: bold; font-size: 0.9rem; margin-top: 5px;">Head of Hardware</p>
+                </div>
+                <div class="card-back glass-panel">
+                    <h3 style="margin-bottom: 10px;">Katharinas Mission</h3>
+                    <p>"Hardware muss unsichtbar werden. Von klobigen Headsets hin zur smarten Kontaktlinse."</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hardware-card neumorph-card">
+            <div class="card-inner">
+                <div class="card-front" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                    <img src="./images/team-david.png" alt="David Vance" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 3px solid #00e5ff; margin-bottom: 15px;">
+                    <h3>David Vance</h3>
+                    <p style="color: #00e5ff; font-weight: bold; font-size: 0.9rem; margin-top: 5px;">Lead Neuroscientist</p>
+                </div>
+                <div class="card-back glass-panel">
+                    <h3 style="margin-bottom: 10px;">Davids Fokus</h3>
+                    <p>"Wir übersetzen biologische Intentionen in digitalen Code – absolut sicher und 100% non-invasiv."</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hardware-card neumorph-card">
+            <div class="card-inner">
+                <div class="card-front" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                    <img src="./images/team-mi-jun.png" alt="Mi-jun Choi" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 3px solid #00ff88; margin-bottom: 15px;">
+                    <h3>Mi-jun Choi</h3>
+                    <p style="color: #00ff88; font-weight: bold; font-size: 0.9rem; margin-top: 5px;">COO & Mobility Lead</p>
+                </div>
+                <div class="card-back glass-panel">
+                    <h3 style="margin-bottom: 10px;">Mi-juns Antrieb</h3>
+                    <p>"Mit dem AeroBoard heben wir die neuronale Steuerung in die physische Welt. Bewegung ohne Grenzen."</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="video-section" id="team-videos">
+    <h2 class="section-title">Videos & Einblicke</h2>
+    <div class="card-container">
+        <div class="neumorph-card video-card">
+            <h3 class="video-card-title">Jenseits des Bildschirms – Die Vision von MindBridge</h3>
+            <video controls width="100%">
+                <source src="./videos/video1.mp4" type="video/mp4">
+                Dein Browser unterstützt das Video-Element nicht.
+            </video>
+        </div>
+        <div class="neumorph-card video-card">
+            <h3 class="video-card-title">AeroBoard – Die Zukunft der Fortbewegung</h3>
+            <video controls width="100%">
+                <source src="./videos/video2.mp4" type="video/mp4">
+                Dein Browser unterstützt das Video-Element nicht.
+            </video>
+        </div>
+        <div class="neumorph-card video-card">
+            <h3 class="video-card-title">MindBridge Hardware-Labor</h3>
+             <video controls width="100%">
+                <source src="./videos/video3.mp4" type="video/mp4">
+                Dein Browser unterstützt das Video-Element nicht.
+            </video>
+        </div>
+        <div class="neumorph-card video-card">
+            <h3 class="video-card-title">2050: Das globale Neuro-Ökosystem</h3>
+               <video controls width="100%">
+                <source src="./videos/video4.mp4" type="video/mp4">
+                Dein Browser unterstützt das Video-Element nicht.
+            </video>
+        </div>
+          <div class="neumorph-card video-card">
+            <h3 class="video-card-title">Eine Vision dessen, wofür MindBridge steht.</h3>
+               <video controls width="100%">
+                <source src="./videos/video5.mp4" type="video/mp4">
+                Dein Browser unterstützt das Video-Element nicht.
+            </video>
+        </div>
+           <div class="neumorph-card video-card">
+            <h3 class="video-card-title">MindBridge: Die Revolutionsgeschichte</h3>
+               <video controls width="100%">
+                <source src="./videos/video6.mp4" type="video/mp4">
+                Dein Browser unterstützt das Video-Element nicht.
+            </video>
+        </div>
+    </div>
+</section>
+
+<section class="waitlist-section" style="margin-top: 40px;">
+    <div class="waitlist-box neumorph-card" style="text-align: center;">
+        <h2 class="section-title">Hinter den Kulissen: Der Gründer-Talk</h2>
+        <p style="margin-bottom: 20px;">Hör dir unseren exklusiven Podcast-Ausschnitt und den Slogan-Soundtrack an.</p>
+        
+        <div class="cyber-audio-wrapper" style="margin: 0 auto;">
+            <div class="neumorph-audio-card">
+                <div class="audio-info">
+                    <span class="audio-badge">Firmensoundtrack</span>
+                    <p class="glow-cyan-text">"Ohne Bildschirm, ohne Maus. MindBridge baut die Zukunft aus!"</p>
+                </div>
+                <button class="cyber-play-btn" id="cyberPlayBtn" data-audio-target="cyberAudio" aria-label="Podcast abspielen">
+                    <span class="play-icon">▶</span>
+                </button>
+                <audio id="cyberAudio" src="./audio/podcast.mp3" preload="metadata"></audio>
+            </div>
+        </div>
+        <div class="cyber-audio-wrapper" style="margin: 0 auto;">
+            <div class="neumorph-audio-card">
+                <div class="audio-info">
+                    <span class="audio-badge">>Hinter den Kulissen: Der Gründer-Talk</span>
+                    <p class="glow-cyan-text">"Spannender Talk über die Entstehung und Vision von MindBridge"</p>
+                </div>
+                <button class="cyber-play-btn" id="cyberPlayBtn" data-audio-target="cyberAudio" aria-label="Podcast abspielen">
+                    <span class="play-icon">▶</span>
+                </button>
+                <audio id="cyberAudio" src="./audio/gruendertalkpodcast.mp3" preload="metadata"></audio>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <nav class="footer-links" role="navigation">
+            <a href="index.html">Startseite</a>
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Datenschutz</a>
+        </nav>
+        <div class="footer-copyright">
+            <p>&copy; 2026 MindBridge - A NeuroFlow Company</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('.cyber-play-btn[data-audio-target]').forEach((button) => {
+        const audio = document.getElementById(button.dataset.audioTarget);
+        const playIcon = button.querySelector('.play-icon');
+        const defaultLabel = button.getAttribute('aria-label') || 'Audio abspielen';
+        const pauseLabel = defaultLabel.replace('abspielen', 'pausieren');
+
+        if (!audio || !playIcon) return;
+
+        button.addEventListener('click', () => {
+            if (audio.paused) audio.play().catch(() => {});
+            else audio.pause();
+        });
+
+        audio.addEventListener('play', () => {
+            button.classList.add('is-playing');
+            playIcon.textContent = '⏸';
+            button.setAttribute('aria-label', pauseLabel);
+        });
+
+        audio.addEventListener('pause', () => {
+            button.classList.remove('is-playing');
+            playIcon.textContent = '▶';
+            button.setAttribute('aria-label', defaultLabel);
+        });
+
+        audio.addEventListener('ended', () => {
+            button.classList.remove('is-playing');
+            playIcon.textContent = '▶';
+            button.setAttribute('aria-label', defaultLabel);
+        });
+    });
+
+    // Animationen beim Scrollen
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('active');
+        });
+    });
+    document.querySelectorAll('.hardware-card').forEach(i => {
+        i.classList.add('fade-in'); 
+        observer.observe(i);
+    });
+</script>
+
+</body>
+</html>

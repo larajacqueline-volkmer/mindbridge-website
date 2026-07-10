@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datenschutz - MindBridge</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#00e5ff">
+</head>
+<body>
+
+    <header class="hero-section" style="padding-bottom: 20px; min-height: auto;">
+        <nav class="glass-nav">
+            <a href="index.html" class="nav-brand">
+                <img src="./images/logo.png" alt="MindBridge Logo" class="logo">
+                <span class="company-name">MindBridge - A NeuroFlow Company</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html#action-tech">Technologie</a>
+                <a href="index.html#hardware-tech">Hardware</a>
+                <a href="index.html#history-tech">Historie</a>
+                <a href="team.html">Das Team</a>
+                <a href="kontakt.html" class="nav-contact-highlight">Kontakt</a>
+            </div>
+        </nav>
+    </header>
+
+    <main style="max-width: 1000px; margin: 40px auto; padding: 0 20px;">
+        <div class="neumorph-card" style="padding: 40px; text-align: left;">
+            
+            <h1 style="color: var(--accent-cyan); margin-bottom: 30px;">Datenschutzerklärung</h1>
+            
+            <div style="color: var(--text-light); line-height: 1.8;">
+                
+                <h2 style="color: var(--text-main); margin-top: 0; margin-bottom: 15px; font-size: 1.3rem;">1. Datenschutz auf einen Blick</h2>
+                <p>Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen sowie neuronalen Daten passiert, wenn Sie unsere Website besuchen oder unsere Hardware-Produkte (MindBridge Lens, AeroBoard, NeuroBalance) nutzen. Der Schutz Ihrer mentalen Privatsphäre hat für uns absolute Priorität.</p>
+                
+                <h2 style="color: var(--text-main); margin-top: 30px; margin-bottom: 15px; font-size: 1.3rem;">2. Datenerfassung auf unserer Website</h2>
+                <p><strong>Wer ist verantwortlich für die Datenerfassung?</strong><br>
+                Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber (MindBridge). Die Kontaktdaten können Sie dem Impressum dieser Website entnehmen.</p>
+                
+                <p><strong>Wie erfassen wir Ihre Daten?</strong><br>
+                Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese mitteilen. Hierbei kann es sich z. B. um Daten handeln, die Sie in unser Kontaktformular oder die Beta-Warteliste eingeben. Andere Daten (z.B. IP-Adresse, Browser-Metadaten) werden automatisch oder nach Ihrer Einwilligung beim Besuch der Website durch unsere IT-Systeme erfasst.</p>
+
+                <h2 style="color: var(--text-main); margin-top: 30px; margin-bottom: 15px; font-size: 1.3rem;">3. Verarbeitung neuronaler Metadaten (Hardware)</h2>
+                <p>Bei der Nutzung unserer non-invasiven Hardware-Produkte werden optisch-neuronale Mikrosignale ausgelesen. Wir garantieren, dass <strong>sämtliche rohen Gedankenmuster ausschließlich lokal ("On-Edge") auf Ihrem Endgerät verarbeitet werden</strong>. Es findet keine Übertragung dieser Rohdaten auf unsere Server statt.</p>
+                <p>Wir übertragen und speichern lediglich stark anonymisierte Telemetriedaten (z.B. Latenzzeiten der Hardware), um die Stabilität unserer offenen Protokolle zu gewährleisten. Eine Rückverfolgung auf Ihre Person oder Ihre Gedanken ist kryptografisch ausgeschlossen.</p>
+
+                <h2 style="color: var(--text-main); margin-top: 30px; margin-bottom: 15px; font-size: 1.3rem;">4. PWA und Service Worker</h2>
+                <p>Diese Website nutzt Progressive Web App (PWA) Technologien und Service Worker, um Ihnen ein App-ähnliches, schnelles Erlebnis zu bieten, auch bei schlechter Internetverbindung. Hierbei werden statische Dateien (Bilder, CSS, HTML) in Ihrem Browser-Cache lokal auf Ihrem Gerät gespeichert. Es werden darüber keine Tracking-Cookies gesetzt.</p>
+
+                <h2 style="color: var(--text-main); margin-top: 30px; margin-bottom: 15px; font-size: 1.3rem;">5. Ihre Rechte</h2>
+                <p>Sie haben jederzeit das Recht, unentgeltlich Auskunft über Herkunft, Empfänger und Zweck Ihrer gespeicherten personenbezogenen Daten zu erhalten. Sie haben außerdem ein Recht, die Berichtigung oder Löschung dieser Daten zu verlangen. Wenden Sie sich hierzu jederzeit über die im Impressum angegebene Adresse an uns.</p>
+            </div>
+
+            <div style="margin-top: 50px; text-align: center;">
+                <a href="index.html" class="audio-play-btn" style="display: inline-flex; align-items: center; justify-content: center; width: auto; padding: 0 30px; height: 50px; border-radius: 25px; text-decoration: none; font-size: 1rem; font-weight: bold;">
+                    Zurück zur Startseite
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <nav class="footer-links" role="navigation">
+                <a href="impressum.html">Impressum</a>
+                <a href="datenschutz.html">Datenschutz</a>
+                <a href="agb.html">AGB</a>
+                <a href="kontakt.html">Kontakt</a>
+            </nav>
+            <div class="footer-copyright">
+                <p>&copy; 2026 MindBridge - A NeuroFlow Company</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // #region agent log
+    (function() {
+        try {
+            var header = document.querySelector('.hero-section');
+            var backBtn = document.querySelector('.audio-play-btn');
+            var headerStyle = header ? getComputedStyle(header) : null;
+            var afterBg = null;
+            try { afterBg = header ? getComputedStyle(header, '::after').backgroundColor : null; } catch (e) {}
+            var btnStyle = backBtn ? getComputedStyle(backBtn) : null;
+            fetch('http://127.0.0.1:7455/ingest/8cf3dc06-6470-44af-a25f-e1968854afef', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json', 'X-Debug-Session-Id': '8d863a'},
+                body: JSON.stringify({
+                    sessionId: '8d863a',
+                    runId: 'run1',
+                    hypothesisId: 'H1_H2',
+                    location: 'datenschutz.html:audit',
+                    message: 'Header/Button computed style audit',
+                    data: {
+                        page: location.pathname,
+                        headerRenderedHeight: header ? header.getBoundingClientRect().height : null,
+                        headerMinHeight: headerStyle ? headerStyle.minHeight : null,
+                        headerAfterBg: afterBg,
+                        btnFound: !!backBtn,
+                        btnColor: btnStyle ? btnStyle.color : null,
+                        btnBackgroundColor: btnStyle ? btnStyle.backgroundColor : null,
+                        btnBoxShadow: btnStyle ? btnStyle.boxShadow : null,
+                        btnTextDecorationLine: btnStyle ? btnStyle.textDecorationLine : null
+                    },
+                    timestamp: Date.now()
+                })
+            }).catch(function(){});
+        } catch (e) {}
+    })();
+    // #endregion agent log
+    </script>
+</body>
+</html>

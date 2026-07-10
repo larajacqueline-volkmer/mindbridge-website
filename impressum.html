@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impressum - MindBridge</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#00e5ff">
+</head>
+<body>
+
+    <header class="hero-section" style="padding-bottom: 20px; min-height: auto;">
+        <nav class="glass-nav">
+            <a href="index.html" class="nav-brand">
+                <img src="./images/logo.png" alt="MindBridge Logo" class="logo">
+                <span class="company-name">MindBridge - A NeuroFlow Company</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html#action-tech">Technologie</a>
+                <a href="index.html#hardware-tech">Hardware</a>
+                <a href="index.html#history-tech">Historie</a>
+                <a href="team.html">Das Team</a>
+                <a href="kontakt.html" class="nav-contact-highlight">Kontakt</a>
+            </div>
+        </nav>
+    </header>
+
+    <main style="max-width: 1000px; margin: 40px auto; padding: 0 20px;">
+        <div class="neumorph-card" style="padding: 40px; text-align: left;">
+            
+            <h1 style="color: var(--accent-cyan); margin-bottom: 30px;">Impressum</h1>
+            
+            <div style="color: var(--text-light); line-height: 1.8;">
+                <h2 style="color: var(--text-main); margin-top: 0; margin-bottom: 15px; font-size: 1.3rem;">Angaben gemäß § 5 TMG</h2>
+                <p>
+                    MindBridge - A NeuroFlow Company GmbH<br>
+                    Neuro-Tech-Park 1<br>
+                    52062 Aachen<br>
+                    Deutschland
+                </p>
+
+                <h2 style="color: var(--text-main); margin-top: 30px; margin-bottom: 15px; font-size: 1.3rem;">Vertreten durch die Geschäftsführung:</h2>
+                <p>Lara Jacqueline Volkmer (CEO), David Vance, Katharina Andersson, Mi-jun Choi</p>
+
+                <h2 style="color: var(--text-main); margin-top: 30px; margin-bottom: 15px; font-size: 1.3rem;">Kontakt</h2>
+                <p>
+                    Telefon: +49 (0) 241 987 654 32<br>
+                    Telefax: +49 (0) 241 987 654 33<br>
+                    E-Mail: info@mindbridge-neuroflow.com
+                </p>
+
+                <h2 style="color: var(--text-main); margin-top: 30px; margin-bottom: 15px; font-size: 1.3rem;">Registereintrag</h2>
+                <p>
+                    Eintragung im Handelsregister.<br>
+                    Registergericht: Amtsgericht Aachen<br>
+                    Registernummer: HRB 123456
+                </p>
+
+                <h2 style="color: var(--text-main); margin-top: 30px; margin-bottom: 15px; font-size: 1.3rem;">Umsatzsteuer-ID</h2>
+                <p>
+                    Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br>
+                    DE 999 888 777
+                </p>
+
+                <h2 style="color: var(--text-main); margin-top: 30px; margin-bottom: 15px; font-size: 1.3rem;">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+                <p>
+                    Lara Jacqueline Volkmer<br>
+                    Neuro-Tech-Park 1<br>
+                    52062 Aachen
+                </p>
+
+                <h2 style="color: var(--text-main); margin-top: 30px; margin-bottom: 15px; font-size: 1.3rem;">EU-Streitschlichtung</h2>
+                <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: <a href="https://ec.europa.eu/consumers/odr/" target="_blank" style="color: var(--accent-cyan);">https://ec.europa.eu/consumers/odr/</a>.<br> Unsere E-Mail-Adresse finden Sie oben im Impressum.</p>
+
+                <h2 style="color: var(--text-main); margin-top: 30px; margin-bottom: 15px; font-size: 1.3rem;">Verbraucher­streit­beilegung/Universal­schlichtungs­stelle</h2>
+                <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+            </div>
+
+            <div style="margin-top: 50px; text-align: center;">
+                <a href="index.html" class="audio-play-btn" style="display: inline-flex; align-items: center; justify-content: center; width: auto; padding: 0 30px; height: 50px; border-radius: 25px; text-decoration: none; font-size: 1rem; font-weight: bold;">
+                    Zurück zur Startseite
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <nav class="footer-links" role="navigation">
+                <a href="impressum.html">Impressum</a>
+                <a href="datenschutz.html">Datenschutz</a>
+                <a href="agb.html">AGB</a>
+                <a href="kontakt.html">Kontakt</a>
+            </nav>
+            <div class="footer-copyright">
+                <p>&copy; 2026 MindBridge - A NeuroFlow Company</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // #region agent log
+    (function() {
+        try {
+            var header = document.querySelector('.hero-section');
+            var backBtn = document.querySelector('.audio-play-btn');
+            var headerStyle = header ? getComputedStyle(header) : null;
+            var afterBg = null;
+            try { afterBg = header ? getComputedStyle(header, '::after').backgroundColor : null; } catch (e) {}
+            var btnStyle = backBtn ? getComputedStyle(backBtn) : null;
+            fetch('http://127.0.0.1:7455/ingest/8cf3dc06-6470-44af-a25f-e1968854afef', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json', 'X-Debug-Session-Id': '8d863a'},
+                body: JSON.stringify({
+                    sessionId: '8d863a',
+                    runId: 'run1',
+                    hypothesisId: 'H1_H2',
+                    location: 'impressum.html:audit',
+                    message: 'Header/Button computed style audit',
+                    data: {
+                        page: location.pathname,
+                        headerRenderedHeight: header ? header.getBoundingClientRect().height : null,
+                        headerMinHeight: headerStyle ? headerStyle.minHeight : null,
+                        headerAfterBg: afterBg,
+                        btnFound: !!backBtn,
+                        btnColor: btnStyle ? btnStyle.color : null,
+                        btnBackgroundColor: btnStyle ? btnStyle.backgroundColor : null,
+                        btnBoxShadow: btnStyle ? btnStyle.boxShadow : null,
+                        btnTextDecorationLine: btnStyle ? btnStyle.textDecorationLine : null
+                    },
+                    timestamp: Date.now()
+                })
+            }).catch(function(){});
+        } catch (e) {}
+    })();
+    // #endregion agent log
+    </script>
+</body>
+</html>

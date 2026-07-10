@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindBridge - A NeuroFlow Company</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#00e5ff">
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js')
+            .then(registration => {
+              console.log('ServiceWorker erfolgreich registriert mit Scope: ', registration.scope);
+            })
+            .catch(error => {
+              console.log('ServiceWorker Registrierung fehlgeschlagen: ', error);
+            });
+        });
+      }
+    </script>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<header class="hero-section">
+    <nav class="glass-nav">
+        <a href="index.html" class="nav-brand">
+            <img src="./images/logo.png" alt="MindBridge Logo" class="logo">
+            <span class="company-name">MindBridge - A NeuroFlow Company</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html#action-tech">Technologie</a>
+            <a href="index.html#hardware-tech">Hardware</a>
+            <a href="index.html#history-tech">Historie</a>
+            <a href="team.html">Das Team</a>
+            <a href="kontakt.html" class="nav-contact-highlight">Kontakt</a>
+        </div>
+    </nav>
+
+    <div class="hero-content">
+        <h1 class="main-heading">Die Ära der Bildschirme endet hier.</h1>
+        <p class="subline-text">
+            Erlebe eine Welt, in der du keine Geräte mehr halten musst. Wir verbinden menschliche Intention nahtlos mit der digitalen Realität – rein non-invasiv und durch die Kraft deiner Gedanken.
+        </p>
+    </div>
+</header>
+
+<section class="hardware-section" id="hardware-tech">
+    <h2 class="section-title">Unsere non-invasive Hardware</h2>
+    <div class="card-container">
+        <div class="hardware-card neumorph-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="./images/stirnband.png" alt="NeuroBalance Stirnband">
+                    <h3>NeuroBalance</h3>
+                </div>
+                <div class="card-back glass-panel">
+                    <h3>Fokus auf Knopfdruck</h3>
+                    <p>Intelligentes Gehirnstrom-Monitoring für mentale Klarheit.</p>
+                </div>
+            </div>
+        </div>
+        <div class="hardware-card neumorph-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="./images/hero-linse.jpg" alt="MindBridge Lens">
+                    <h3>MindBridge Lens</h3>
+                </div>
+                <div class="card-back glass-panel">
+                    <h3>Die smarte Kontaktlinse</h3>
+                    <p>AR-Navigation und Steuerung direkt auf der Netzhaut.</p>
+                </div>
+            </div>
+        </div>
+        <div class="hardware-card neumorph-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="./images/aeroboard.jpg" alt="AeroBoard">
+                    <h3>AeroBoard</h3>
+                </div>
+                <div class="card-back glass-panel">
+                    <h3>Schwerelosigkeit neu definiert</h3>
+                    <p>Magnetisch schwebendes Fortbewegungsmittel per Intention.</p>
+                </div>
+            </div>
+        </div>
+        <div class="hardware-card neumorph-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="./images/image-1.jpg" alt="Neural Canvas AR-Stift">
+                    <h3>Neural Canvas</h3>
+                </div>
+                <div class="card-back glass-panel">
+                    <h3>Der smarte AR-Stift</h3>
+                    <p>8192 Drucksensitivitätsstufen, Gestensteuerung und ein KI-Assistent verwandeln Gedanken in präzise 3D-Kreation – Kalibrierung und Sprachsteuerung inklusive.</p>
+                </div>
+            </div>
+        </div>
+        <div class="hardware-card neumorph-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="./images/jewerly.jpg" alt="Neural Pendant Kettenanhänger">
+                    <h3>Neural Pendant</h3>
+                </div>
+                <div class="card-back glass-panel">
+                    <h3>Der smarte Kettenanhänger</h3>
+                    <p>Eleganter Schmuck mit eingebetteten Neuro-Sensoren für diskrete, freihändige Alltagssteuerung.</p>
+                </div>
+            </div>
+        </div>
+        <div class="hardware-card neumorph-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="./images/1783389019882.png" alt="Babel Frame AR-Übersetzungsbrille">
+                    <h3>Babel Frame</h3>
+                </div>
+                <div class="card-back glass-panel">
+                    <h3>Die AR-Übersetzerbrille</h3>
+                    <p>Live-Übersetzung direkt ins Sichtfeld projiziert. Vernetzt mit Sensor-Suite, Gestenerkennung und globalem Sprachmodul – Sprachbarrieren gehören der Vergangenheit an.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="video-section" id="action-tech">
+    <h2 class="section-title">Technologie in Action</h2>
+
+    <div class="cyber-audio-wrapper">
+        <div class="neumorph-audio-card">
+            <div class="audio-info">
+                <span class="audio-badge">MIND BRIDGE SOUNDTRACK</span>
+                <p class="glow-cyan-text">"Ohne Bildschirm, ohne Maus. MindBridge baut die Zukunft aus!"</p>
+            </div>
+            <button class="cyber-play-btn" id="cyberPlayBtn" aria-label="Soundtrack abspielen">
+                <span class="play-icon">▶</span>
+            </button>
+            <audio id="cyberAudio" src="./audio/podcast.mp3" preload="metadata"></audio>
+        </div>
+         <div class="neumorph-audio-card">
+            <div class="audio-info">
+                <span class="audio-badge">Hinter den Kulissen: Der Gründer-Talk</span>
+                <p class="glow-cyan-text">"Spannender Talk über die Entstehung und Vision von MindBridge"</p>
+            </div>
+            <button class="cyber-play-btn" id="cyberPlayBtn" aria-label="Soundtrack abspielen">
+                <span class="play-icon">▶</span>
+            </button>
+            <audio id="cyberAudio" src="./audio/gruendertalkpodcast.mp3" preload="metadata"></audio>
+        </div>
+    </div>
+
+    <div class="card-container">
+        <div class="neumorph-card video-card">
+            <h3 class="video-card-title">Jenseits des Bildschirms – Die Vision von MindBridge</h3>
+            <video controls width="100%">
+                <source src="./videos/video1.mp4" type="video/mp4">
+                Dein Browser unterstützt das Video-Element nicht.
+            </video>
+        </div>
+        <div class="neumorph-card video-card">
+            <h3 class="video-card-title">AeroBoard – Die Zukunft der Fortbewegung</h3>
+            <video controls width="100%">
+                <source src="./videos/video2.mp4" type="video/mp4">
+                Dein Browser unterstützt das Video-Element nicht.
+            </video>
+        </div>
+         <div class="neumorph-card video-card">
+            <h3 class="video-card-title">MindBridge Hardware-Labor</h3>
+            <video controls width="100%">
+                <source src="./videos/video3.mp4" type="video/mp4">
+                Dein Browser unterstützt das Video-Element nicht.
+            </video>
+        </div>
+         <div class="neumorph-card video-card">
+            <h3 class="video-card-title">2050: Das globale Neuro-Ökosystem</h3>
+            <video controls width="100%">
+                <source src="./videos/video4.mp4" type="video/mp4">
+                Dein Browser unterstützt das Video-Element nicht.
+            </video>
+        </div>
+         <div class="neumorph-card video-card">
+            <h3 class="video-card-title">Eine Vision dessen, wofür MindBridge steht.</h3>
+            <video controls width="100%">
+                <source src="./videos/video5.mp4" type="video/mp4">
+                Dein Browser unterstützt das Video-Element nicht.
+            </video>
+        </div>
+            <div class="neumorph-card video-card">
+            <h3 class="video-card-title">MindBridge: Die Revolutionsgeschichte</h3>
+            <video controls width="100%">
+                <source src="./videos/video6.mp4" type="video/mp4">
+                Dein Browser unterstützt das Video-Element nicht.
+            </video>
+        </div>
+    </div>
+</section>
+
+<section class="timeline-section" id="history-tech">
+    <h2 class="section-title">Unsere Firmengeschichte</h2>
+
+    <div class="neumorph-card timeline-team-card">
+        <img src="./images/team-gruender.png" alt="MindBridge Gründerteam" class="timeline-team-img">
+        <p>
+            <strong>Das Gründerteam (v.l.n.r.):</strong>Lara Jacqueline Volkmer (CEO), Katharina Andersson (Hardware), David Vance (Neuroscience), Mi-jun Choi (Operations).
+        </p>
+    </div>
+
+    <div class="timeline">
+
+        <div class="timeline-item left">
+            <div class="timeline-content neumorph-card">
+                <span class="year glow-text">2050+: Die Symbiose von Mensch und Maschine</span>
+                <p>Was als Vision in einer kleinen Aachener Wohnung begann, ist heute eine globale Bewegung. Menschen und künstliche Intelligenz verschmelzen zu einer stillen, friedlichen Symbiose – bildschirmlos, grenzenlos, für immer verbunden.</p>
+                <img src="./images/file_00000000acf071f4b8fc88b37d07632d.png" alt="Vision einer Symbiose von Mensch und KI" class="timeline-img">
+            </div>
+        </div>
+
+        <div class="timeline-item right">
+            <div class="timeline-content neumorph-card">
+                <span class="year glow-text">2050: Das bildschirmlose Ökosystem</span>
+                <p>Um die Technologie für alle nutzbar zu machen, gibt das Team offene Protokolle frei. Dadurch wird MindBridge nahtlos in nachhaltige Stadt-Infrastrukturen integriert, was es Menschen weltweit ermöglicht, intuitiv und barrierefrei per Gedankenkraft mit ihrer Umwelt zu interagieren.</p>
+                <img src="./images/stadt-2050.jpg" alt="Megacity 2050" class="timeline-img">
+            </div>
+        </div>
+
+        <div class="timeline-item left">
+            <div class="timeline-content neumorph-card">
+                <span class="year glow-text">2048: Der MindBridge Campus entsteht</span>
+                <p>Am Stadtrand von Aachen entsteht der neue globale Hauptsitz: ein futuristischer Campus mit eigenen Fertigungslinien, Forschungstürmen und einer offenen Kuppel für Community-Events – das physische Zuhause der Bewegung.</p>
+                <img src="./images/file_00000000ced471f4a46873d7e5141d09.png" alt="Der futuristische MindBridge Campus" class="timeline-img">
+            </div>
+        </div>
+
+        <div class="timeline-item right">
+            <div class="timeline-content neumorph-card">
+                <span class="year glow-text">2047: Neural Canvas – Die Leinwand ist überall</span>
+                <p>Designer und Architekten formen Welten direkt aus ihren Gedanken in den dreidimensionalen Raum. Die physische Grenze des Mediums ist aufgehoben – Kreation durch pure Intention.</p>
+                <img src="./images/pencil.png" alt="Neural Canvas AR-Stift" class="timeline-img">
+            </div>
+        </div>
+
+        <div class="timeline-item left">
+            <div class="timeline-content neumorph-card">
+                <span class="year glow-text">2045: AeroBoard – Bewegung durch Intention</span>
+                <p>Mi-jun Choi koppelt die bestehende Linsentechnik drahtlos mit elektromagnetischen Schwebemotoren. Das AeroBoard entsteht: Ein Hoverboard, das keine Fernbedienung mehr braucht, sondern direkt auf die Bewegungs-Intention im Kopf des Fahrers reagiert.</p>
+                <img src="./images/aeroboard.jpg" alt="AeroBoard" class="timeline-img">
+            </div>
+        </div>
+
+        <div class="timeline-item right">
+            <div class="timeline-content neumorph-card">
+                <span class="year glow-text">2042: Smart City Pilotprojekt</span>
+                <p>Aachen wird zur ersten "MindBridge City": Ampeln, Bahnhöfe und öffentliche Displays reagieren erstmals auf die kollektive Intention vernetzter Nutzer – ein lebendiges Reallabor für die urbane Zukunft.</p>
+                <img src="./images/file_0000000025dc71f481a929ac4635975c.png" alt="Smart City Pilotprojekt in Aachen" class="timeline-img">
+            </div>
+        </div>
+
+        <div class="timeline-item left">
+            <div class="timeline-content neumorph-card">
+                <span class="year glow-text">2040: Neural Pendant – Technologie am Herzen</span>
+                <p>Katharina Andersson miniaturisiert die Neuro-Sensoren erneut – diesmal in eleganten Schmuck. Der smarte Kettenanhänger erkennt subtile Gesten und Herzrhythmus-Muster, um Geräte freihändig zu steuern, ohne dass jemand merkt, dass du verbunden bist.</p>
+                <img src="./images/jewerly.jpg" alt="Neural Pendant Kettenanhänger" class="timeline-img">
+            </div>
+        </div>
+
+        <div class="timeline-item right">
+            <div class="timeline-content neumorph-card">
+                <span class="year glow-text">2038: MindBridge Lens – Fokus statt Display</span>
+                <p>Katharina Andersson miniaturisiert die Technik so weit, dass sie in weiche Kontaktlinsen passt. Lara entwickelt dazu die Steuersoftware. Das Ergebnis: Wichtige Anzeigen wie Navigation erscheinen direkt auf der Netzhaut, völlig freihändig und nur durch den eigenen Blick gesteuert.</p>
+                <img src="./images/hero-linse.jpg" alt="MindBridge Lens" class="timeline-img">
+            </div>
+        </div>
+
+        <div class="timeline-item left">
+            <div class="timeline-content neumorph-card">
+                <span class="year glow-text">2037: Serienreife erreicht</span>
+                <p>Das finale Linsendesign ist geboren: hauchdünn, glasklar und bereit für die Massenproduktion. Lara integriert die letzte Version der Steuersoftware, bevor die Fertigung anläuft.</p>
+                <img src="./images/A_macro_close-up_of_a_futuristic_high-tech_contact_lens_rest.jpg" alt="Finales Linsendesign kurz vor Serienreife" class="timeline-img">
+            </div>
+        </div>
+
+        <div class="timeline-item right">
+            <div class="timeline-content neumorph-card">
+                <span class="year glow-text">2036: Bio-Kompatibilität im Fokus</span>
+                <p>Monatelange Tests mit hautfreundlichen, biokompatiblen Materialien sorgen dafür, dass sich die Linse so leicht anfühlt wie eine gewöhnliche Kontaktlinse – ganztägig tragbar, ganz ohne Reizung.</p>
+                <img src="./images/A_macro_close-up_of_a_futuristic_high-tech_contact_lens_rest%20%282%29.jpg" alt="Test der Bio-Kompatibilität der MindBridge Lens" class="timeline-img">
+            </div>
+        </div>
+
+        <div class="timeline-item left">
+            <div class="timeline-content neumorph-card">
+                <span class="year glow-text">2034: Erste Linsen-Prototypen</span>
+                <p>Katharina druckt die ersten mikroskopischen Schaltkreise für die MindBridge Lens. Noch klobig und experimentell, doch das Funktionsprinzip der Netzhaut-Projektion funktioniert im Labor bereits zuverlässig.</p>
+                <img src="./images/A_macro_close-up_of_a_futuristic_high-tech_contact_lens_rest%20%281%29.jpg" alt="Erster Linsen-Prototyp mit Schaltkreisen" class="timeline-img">
+            </div>
+        </div>
+
+        <div class="timeline-item right">
+            <div class="timeline-content neumorph-card">
+                <span class="year glow-text">2033: MindBridge NeuroCloud geht online</span>
+                <p>Nach dem Erfolg des NeuroBalance-Stirnbands launcht Mi-jun Choi die NeuroCloud: Nutzer können ihre langfristigen Fokus- und Stresswerte erstmals bequem von der eigenen Couch aus einsehen – verschlüsselt und vollständig on-edge verarbeitet.</p>
+                <img src="./images/file_00000000155071f4bbc480fa11246023.png" alt="MindBridge NeuroCloud Dashboard zuhause" class="timeline-img">
+            </div>
+        </div>
+
+        <div class="timeline-item left">
+            <div class="timeline-content neumorph-card">
+                <span class="year glow-text">2030: NeuroBalance – Fokus auf Knopfdruck</span>
+                <p>Der erste Markterfolg: Das Team kombiniert Laras Software mit Katharinas Design zum NeuroBalance Stirnband. Es misst Gehirnströme und hilft dem Nutzer durch sanfte, nicht spürbare Impulse, Stress abzubauen und die Konzentration im Alltag zu steigern.</p>
+                <img src="./images/stirnband.png" alt="NeuroBalance Stirnband" class="timeline-img">
+            </div>
+        </div>
+
+        <div class="timeline-item right">
+            <div class="timeline-content neumorph-card">
+                <span class="year glow-text">2029: Klinische Studien im MindBridge Health Lab</span>
+                <p>David Vance leitet in Kooperation mit einer Aachener Klinik die ersten kontrollierten Studien zum NeuroBalance-Prototyp. Die non-invasiven Sensoren werden an echten Nutzern kalibriert, um höchste Signalgenauigkeit vor dem Marktstart zu garantieren.</p>
+                <img src="./images/1783389007314.png" alt="Klinische Studie im MindBridge Health Lab" class="timeline-img">
+            </div>
+        </div>
+
+        <div class="timeline-item left">
+            <div class="timeline-content neumorph-card">
+                <span class="year glow-text">2027: Zusammenschluss in der Lagerhalle</span>
+                <p>Kurz vor Laras Studienabschluss treffen sie auf David Vance und Mi-jun Choi. Die vier bündeln ihre Arbeit, gründen offiziell MindBridge und beziehen eine große Lagerhalle in Aachen. Hier werden die Prototypen endlich zur Marktreife geführt.</p>
+                <img src="./images/labor.jpg" alt="Lagerhalle Aachen" class="timeline-img">
+            </div>
+        </div>
+
+        <div class="timeline-item right">
+            <div class="timeline-content neumorph-card">
+                <span class="year glow-text">2022: Studium als technische Basis</span>
+                <p>Lara beginnt ihr Studium in Medieninformatik in Aachen, um die Software-Grundlagen zu festigen. Katharina testet währenddessen erste Sensoren und textile Materialien, um die technische Umsetzbarkeit ihrer Ideen zu prüfen.</p>
+                <img src="./images/basis.jpg" alt="Studium in Aachen" class="timeline-img">
+            </div>
+        </div>
+
+        <div class="timeline-item left">
+            <div class="timeline-content neumorph-card">
+                <span class="year glow-text">2021: Die Idee zur Befreiung vom Bildschirm</span>
+                <p>In einer Aachener Einzimmerwohnung entsteht die Vision von Lara und Katharina. Aufgrund der 20 km Distanz zwischen ihnen leiden sie unter der ständigen, anstrengenden Kommunikation über kleine Smartphone-Displays. Sie wollen Geräte entwickeln, die man ganz ohne Tastaturen oder Screens steuern kann.</p>
+                <img src="./images/idee.jpg" alt="Aachener Wohnung" class="timeline-img">
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="waitlist-section">
+    <div class="waitlist-box neumorph-card">
+        <h2 class="section-title">Werde Beta-Tester und erhalte exclusive Einblicke in unsere Technologie</h2>
+        <form id="waitlist-form">
+            <input type="email" id="email-input" placeholder="Deine E-Mail Adresse" required class="neumorph-input">
+            <button type="submit" class="neumorph-button">Anfragen</button>
+        </form>
+        <p id="form-message" class="hidden-message"></p>
+    </div>
+</section>
+
+<section class="global-reach-section">
+    <h2 class="section-title">Globale Verfügbarkeit</h2>
+    <p class="subline-text global-reach-subline">Entdecke das stetig wachsende MindBridge-Ökosystem. Bewege die Maus über ein leuchtendes Land.</p>
+
+    <div class="map-container">
+        <svg viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" class="world-map-svg" role="img" aria-label="Interaktive Weltkarte der MindBridge-Verfügbarkeit">
+            <!-- Nordamerika -->
+            <path class="continent" d="M40,130 C70,70 170,45 250,75 C310,98 335,150 300,195 C280,222 245,235 210,255 C170,278 120,290 85,260 C55,235 35,190 32,155 C31,146 35,138 40,130 Z" />
+            <!-- Südamerika -->
+            <path class="continent" d="M195,300 C230,288 265,305 278,345 C292,388 285,440 255,470 C225,498 185,485 168,445 C154,410 155,360 170,325 C177,315 185,305 195,300 Z" />
+            <!-- Europa -->
+            <path class="continent" d="M440,85 C470,65 510,68 528,92 C542,111 536,136 515,148 C492,161 460,155 444,133 C433,118 432,100 440,85 Z" />
+            <!-- Afrika -->
+            <path class="continent" d="M445,175 C488,158 538,170 558,208 C580,250 568,305 535,338 C503,368 458,352 438,310 C420,272 420,215 438,183 C440,180 442,177 445,175 Z" />
+            <!-- Asien -->
+            <path class="continent" d="M545,80 C610,42 715,35 790,68 C838,90 858,138 828,175 C806,202 766,188 735,208 C695,233 652,238 612,218 C572,198 548,148 545,95 Z" />
+            <!-- Australien -->
+            <path class="continent" d="M770,355 C812,335 868,342 895,368 C915,388 902,415 870,426 C830,440 780,426 762,400 C752,385 756,368 770,355 Z" />
+
+            <!-- USA (verfügbar) -->
+            <path class="country country-available" data-name="USA" data-status="Status: Teilweise verfügbar" d="M95,135 C140,112 205,118 235,145 C255,163 248,190 218,202 C180,217 128,205 105,178 C93,163 90,148 95,135 Z" />
+
+            <!-- Deutschland (verfügbar) -->
+            <path class="country country-available" data-name="GERMANY" data-status="Status: Vollständig verfügbar" d="M470,95 C485,89 500,92 505,104 C510,116 502,127 488,129 C474,131 463,124 461,113 C460,106 464,99 470,95 Z" />
+        </svg>
+    </div>
+</section>
+
+<div id="map-tooltip" class="glass-tooltip">
+    <h4 id="tt-name">Land</h4>
+    <p id="tt-status">Status</p>
+</div>
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <nav class="footer-links" role="navigation">
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html">Datenschutz</a>
+            <a href="agb.html">AGB</a>
+            <a href="kontakt.html">Kontakt</a>
+        </nav>
+        <div class="footer-copyright">
+            <p>&copy; 2026 MindBridge - A NeuroFlow Company</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.getElementById('waitlist-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const messageObj = document.getElementById('form-message');
+        messageObj.textContent = "Willkommen im System. Zugriff gewährt.";
+        messageObj.style.color = "#00e5ff";
+        messageObj.classList.remove('hidden-message');
+    });
+</script>
+
+<script>
+    const cyberBtn = document.getElementById('cyberPlayBtn');
+    const cyberAudio = document.getElementById('cyberAudio');
+
+    if (cyberBtn && cyberAudio) {
+        cyberBtn.addEventListener('click', () => {
+            if (cyberAudio.paused) {
+                cyberAudio.play();
+            } else {
+                cyberAudio.pause();
+            }
+        });
+
+        cyberAudio.addEventListener('play', () => {
+            cyberBtn.classList.add('is-playing');
+            cyberBtn.querySelector('.play-icon').textContent = '⏸';
+            cyberBtn.setAttribute('aria-label', 'Podcast pausieren');
+        });
+
+        cyberAudio.addEventListener('pause', () => {
+            cyberBtn.classList.remove('is-playing');
+            cyberBtn.querySelector('.play-icon').textContent = '▶';
+            cyberBtn.setAttribute('aria-label', 'Podcast abspielen');
+        });
+
+        cyberAudio.addEventListener('ended', () => {
+            cyberBtn.classList.remove('is-playing');
+            cyberBtn.querySelector('.play-icon').textContent = '▶';
+            cyberBtn.setAttribute('aria-label', 'Podcast abspielen');
+        });
+    }
+</script>
+
+<script>
+    window.addEventListener('scroll', () => {
+        const progressBar = document.getElementById('scroll-progress');
+        if (!progressBar) return;
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        progressBar.style.width = (winScroll / height) * 100 + '%';
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.hardware-card, .timeline-item').forEach(item => {
+            item.classList.add('fade-in');
+            observer.observe(item);
+        });
+    });
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const tooltip = document.getElementById('map-tooltip');
+    const ttName = document.getElementById('tt-name');
+    const ttStatus = document.getElementById('tt-status');
+    const countries = document.querySelectorAll('.country');
+
+    const resolveStatusClass = (status) => {
+        if (status.includes('Vollständig')) return 'status-green';
+        if (status.includes('Teilweise')) return 'status-yellow';
+        return 'status-grey';
+    };
+
+    countries.forEach(country => {
+        country.addEventListener('mouseover', () => {
+            tooltip.style.opacity = '1';
+        });
+
+        country.addEventListener('mousemove', (e) => {
+            const name = country.dataset.name || 'Unbekanntes Gebiet';
+            const status = country.dataset.status || 'Status: Coming Soon';
+
+            ttName.textContent = name;
+            ttStatus.textContent = status;
+            ttStatus.className = resolveStatusClass(status);
+
+            tooltip.style.left = e.pageX + 'px';
+            tooltip.style.top = (e.pageY - 10) + 'px';
+        });
+
+        country.addEventListener('mouseout', () => {
+            tooltip.style.opacity = '0';
+        });
+    });
+});
+</script>
+
+</body>
+</html>
