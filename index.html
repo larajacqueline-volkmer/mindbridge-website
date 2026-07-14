@@ -135,20 +135,20 @@
                 <span class="audio-badge">MIND BRIDGE SOUNDTRACK</span>
                 <p class="glow-cyan-text">"Ohne Bildschirm, ohne Maus. MindBridge baut die Zukunft aus!"</p>
             </div>
-            <button class="cyber-play-btn" id="cyberPlayBtn" aria-label="Soundtrack abspielen">
+            <button class="cyber-play-btn" id="cyberPlayBtn1" aria-label="Soundtrack abspielen">
                 <span class="play-icon">▶</span>
             </button>
-            <audio id="cyberAudio" src="./audio/podcast.mp3" preload="metadata"></audio>
+            <audio id="cyberAudio1" src="./audio/podcast.mp3" preload="metadata"></audio>
         </div>
          <div class="neumorph-audio-card">
             <div class="audio-info">
                 <span class="audio-badge">Hinter den Kulissen: Der Gründer-Talk</span>
                 <p class="glow-cyan-text">"Spannender Talk über die Entstehung und Vision von MindBridge"</p>
             </div>
-            <button class="cyber-play-btn" id="cyberPlayBtn" aria-label="Soundtrack abspielen">
+            <button class="cyber-play-btn" id="cyberPlayBtn2" aria-label="Gründer-Talk abspielen">
                 <span class="play-icon">▶</span>
             </button>
-            <audio id="cyberAudio" src="./audio/gruendertalkpodcast.mp3" preload="metadata"></audio>
+            <audio id="cyberAudio2" src="./audio/gruendertalkpodcast.mp3" preload="metadata"></audio>
         </div>
     </div>
 
@@ -418,36 +418,40 @@
 </script>
 
 <script>
-    const cyberBtn = document.getElementById('cyberPlayBtn');
-    const cyberAudio = document.getElementById('cyberAudio');
+    function initAudioPlayer(btnId, audioId) {
+        const btn = document.getElementById(btnId);
+        const audio = document.getElementById(audioId);
+        if (!btn || !audio) return;
 
-    if (cyberBtn && cyberAudio) {
-        cyberBtn.addEventListener('click', () => {
-            if (cyberAudio.paused) {
-                cyberAudio.play();
+        btn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
             } else {
-                cyberAudio.pause();
+                audio.pause();
             }
         });
 
-        cyberAudio.addEventListener('play', () => {
-            cyberBtn.classList.add('is-playing');
-            cyberBtn.querySelector('.play-icon').textContent = '⏸';
-            cyberBtn.setAttribute('aria-label', 'Podcast pausieren');
+        audio.addEventListener('play', () => {
+            btn.classList.add('is-playing');
+            btn.querySelector('.play-icon').textContent = '⏸';
+            btn.setAttribute('aria-label', 'Pausieren');
         });
 
-        cyberAudio.addEventListener('pause', () => {
-            cyberBtn.classList.remove('is-playing');
-            cyberBtn.querySelector('.play-icon').textContent = '▶';
-            cyberBtn.setAttribute('aria-label', 'Podcast abspielen');
+        audio.addEventListener('pause', () => {
+            btn.classList.remove('is-playing');
+            btn.querySelector('.play-icon').textContent = '▶';
+            btn.setAttribute('aria-label', 'Abspielen');
         });
 
-        cyberAudio.addEventListener('ended', () => {
-            cyberBtn.classList.remove('is-playing');
-            cyberBtn.querySelector('.play-icon').textContent = '▶';
-            cyberBtn.setAttribute('aria-label', 'Podcast abspielen');
+        audio.addEventListener('ended', () => {
+            btn.classList.remove('is-playing');
+            btn.querySelector('.play-icon').textContent = '▶';
+            btn.setAttribute('aria-label', 'Abspielen');
         });
     }
+
+    initAudioPlayer('cyberPlayBtn1', 'cyberAudio1');
+    initAudioPlayer('cyberPlayBtn2', 'cyberAudio2');
 </script>
 
 <script>
