@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mindbridge-v3';
+const CACHE_NAME = 'mindbridge-v4';
 
 const urlsToCache = [
   './',
@@ -59,7 +59,7 @@ self.addEventListener('activate', event => {
     caches.keys().then(cacheNames => {
       return Promise.all(
         cacheNames.map(cacheName => {
-          if (cacheName !== CACHE_NAME) {
+          if (cacheName.startsWith('mindbridge-') && cacheName !== CACHE_NAME) {
             return caches.delete(cacheName);
           }
         })
@@ -81,7 +81,7 @@ function isNetworkFirst(requestUrl) {
 }
 
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
+  if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
 
   if (isNetworkFirst(event.request.url)) {
     event.respondWith(
@@ -93,13 +93,13 @@ self.addEventListener('fetch', event => {
           }
           return response;
         })
-        .catch(() => caches.match(event.request).then(cached => cached || caches.match('./index.html')))
+        .catch(() => caches.open(CACHE_NAME).then(cache => cache.match(event.request)).then(cached => cached || (event.request.mode === 'navigate' ? caches.open(CACHE_NAME).then(cache => cache.match('./index.html')).then(fallback => fallback || Response.error()) : Response.error())))
     );
     return;
   }
 
   event.respondWith(
-    caches.match(event.request)
+    caches.open(CACHE_NAME).then(cache => cache.match(event.request))
       .then(cached => {
         if (cached) return cached;
 
@@ -116,7 +116,7 @@ self.addEventListener('fetch', event => {
 
             return response;
           })
-          .catch(() => caches.match('./index.html'));
+          .catch(() => Response.error());
       })
   );
 });
